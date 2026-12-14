@@ -1,3 +1,24 @@
-url: "https://www.jshapiro.co.il"
+url: "https://jshapiro.co.il"
 plugins:
   - jekyll-sitemap
+defaults:
+  - scope:
+      path: "index10.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "index cur.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "expertise 01.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "expertise 02.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "academic 01.html"
+    values:
+      sitemap: false

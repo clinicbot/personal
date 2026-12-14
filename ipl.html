@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הסרת כתמי שמש ב-IPL ברמת השרון | ד"ר יונתן שפירא</title>
+  <meta name="description" content="טיפול IPL לכתמי שמש ופיגמנטציה, מבוצע על ידי ד&quot;ר יונתן שפירא, מומחה לרפואת עור, במרפאה הפרטית ברמת השרון. בתיאום מראש." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* --- התאמות התפריט, הכפתור המהבהב והתרגום --- */
+    @keyframes solidPulse {
+      0% { box-shadow: 0 0 0 0 rgba(14, 181, 168, 0.9); }
+      70% { box-shadow: 0 0 0 15px rgba(14, 181, 168, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 181, 168, 0); }
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-secondary-nav { background: transparent; color: var(--teal); border: 1px solid rgba(14,181,168,0.5); }
+    .btn-secondary-nav:hover { background: var(--teal-dim); }
+    .lang-toggle-btn { background: transparent; border: 1px solid rgba(14,181,168,0.5); color: var(--teal); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; border-radius: 20px; padding: 4px 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .lang-toggle-btn:hover { background: var(--teal); color: var(--navy); }
+
+    /* תפריט נפתח */
+    .nav-dropdown { position: relative; display: inline-block; }
+    .nav-dropdown-content { display: none; position: absolute; background-color: var(--navy-mid); min-width: 220px; box-shadow: 0px 8px 24px rgba(0,0,0,0.4); z-index: 999; border-radius: 8px; border: 1px solid var(--border-light); top: 100%; right: 0; padding: 8px 0; }
+    .nav-dropdown-content a { color: var(--text-muted); padding: 12px 18px; text-decoration: none; display: block; font-size: 14.5px; transition: background 0.2s, color 0.2s; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-content a:last-child { border-bottom: none; }
+    .nav-dropdown-content a:hover { background-color: var(--navy-light); color: var(--teal); }
+    .nav-dropdown:hover .nav-dropdown-content { display: block; }
+
+    /* התאמה לאנגלית (משמאל לימין) */
+    html[dir="ltr"] .page-header, html[dir="ltr"] .clinic-card-title, html[dir="ltr"] .hours-row { text-align: left; direction: ltr; }
+    html[dir="ltr"] .clinic-row { text-align: left; direction: ltr; }
+    html[dir="ltr"] .clinic-label { min-width: 145px; } /* נותן יותר מקום לתוויות באנגלית */
+    html[dir="ltr"] .nav-dropdown-content { right: auto; left: 0; text-align: left; }
+
+    /* התאמה למובייל */
+    @media(max-width:720px){
+      nav { padding: 12px 15px 5px; flex-wrap: wrap; height: auto; justify-content: space-between;}
+      .nav-logo { order: 1; }
+      .lang-toggle-btn { order: 2; margin-left: 5px; }
+      .nav-actions { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+      .nav-cta { padding: 8px 12px; font-size: 13px; width: 48%; text-align: center; }
+      .nav-links { order: 4; width: 100%; display: flex; overflow-x: auto; white-space: nowrap; padding-top: 12px; padding-bottom: 8px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 10px; }
+      .nav-links::-webkit-scrollbar { height: 3px; }
+      .nav-links::-webkit-scrollbar-track { background: rgba(14,181,168,0.1); border-radius: 3px; }
+      .nav-links::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+      .nav-dropdown:hover .nav-dropdown-content { position: static; box-shadow: none; border: none; padding-right: 15px; }
+
+      .clinic-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    /* --- כפתור צ'אט AI --- */
+    .call-btn-ai {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .call-btn-ai:hover {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+    }
+
+    /* --- מודאל צ'אט AI (מטמיע את dermapoint.vercel.app ב-iframe) --- */
+    .ai-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .ai-modal-overlay.open { display: flex; }
+    .ai-modal {
+      background: var(--navy-mid);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      height: 100%;
+      max-height: 760px;
+      border: 1px solid var(--border-light);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .ai-modal-close {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.45);
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 17px;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .ai-modal-close:hover { background: rgba(0, 0, 0, 0.75); }
+    .ai-modal-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    /* On phones, fill the screen */
+    @media (max-width: 600px) {
+      .ai-modal-overlay { padding: 0; }
+      .ai-modal {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html"><img src="logo.png" alt="logo" onerror="this.style.display='none'" /></a>
+    <div class="nav-links">
+      <a href="index.html" data-en="Home">דף הבית</a>
+      <div class="nav-dropdown">
+        <a href="expertise.html" data-en="Expertise ▾">תחומי התמחות ▾</a>
+        <div class="nav-dropdown-content">
+          <a href="acne.html" data-en="Acne">אקנה</a>
+          <a href="psoriasis.html" data-en="Psoriasis">פסוריאזיס</a>
+          <a href="warts.html" data-en="Viral Warts">יבלות ויראליות</a>
+          <a href="hair-loss.html" data-en="Hair Loss">נשירת שיער</a>
+          <a href="autoimmune.html" data-en="Autoimmune Diseases">מחלות אוטואימוניות</a>
+          <a href="pediatric.html" data-en="Pediatric Dermatology">מחלות עור בילדים</a>
+          <a href="skin-cancer.html" data-en="Mole Screening">סקירת שומות וסרטן עור</a>
+          <a href="atopic-dermatitis.html" data-en="Atopic Dermatitis">אטופיק דרמטיטיס</a>
+          <a href="molluscum.html" data-en="Molluscum Contagiosum">מולוסקום</a>
+          <a href="cosmetics.html" style="color:var(--teal);" data-en="Dermocosmetics Guide">מדריך תכשירים (דרמוקוסמטיקה)</a>
+        </div>
+      </div>
+      <a href="academic.html" data-en="Academic Activity">פעילות אקדמית</a>
+      <a href="appointment.html" data-en="Book Appointment">קביעת תור</a>
+      <a href="contact.html" data-en="Contact Us">צור קשר</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-cta" href="appointment.html" data-en="Book Appointment" style="animation: solidPulse 2s infinite; color: #ffffff;">קביעת תור</a>
+      <a class="nav-cta btn-secondary-nav" href="https://docs.google.com/forms/d/e/1FAIpQLSeOz4m0_OFp4Ki-1NfylmXEmgr_g4NSaHokBmBEd33tRU2chA/viewform?usp=header" target="_blank" data-en="Send Online Consult">שליחת ייעוץ אונ-ליין</a>
+      <button id="langToggle" class="lang-toggle-btn" onclick="toggleLang()">🌐 EN</button>
+    </div>
+  </nav>
+
+  <div class="page-header" style="text-align: center;">
+    <h1 class="page-title" style="font-weight:300;">הסרת כתמי שמש בטיפול IPL</h1>
+    <div class="page-subtitle">במרפאה הפרטית ברמת השרון</div>
+  </div>
+
+  <div class="content">
+  <div class="clinic-card" style="max-width:820px;margin:0 auto;line-height:1.9;font-size:16px;">
+<style>.clinic-card h2{font-size:20px;color:var(--teal);margin:26px 0 8px;font-weight:500;}</style>
+<p>ד"ר יונתן שפירא, מומחה לרפואת עור ומין, מבצע בעצמו טיפולי IPL לכתמי שמש ולפיגמנטציה, במרפאה הפרטית ברחוב שמואל הנגיד 96, רמת השרון.</p>
+<h2>האם הטיפול מתאים לי?</h2>
+<p>לא כל סוג של כתם מתאים לטיפול ב-IPL. בביקור ד"ר שפירא בודק את הכתמים וקובע אם הטיפול מתאים לך.</p>
+<h2>איך מתבצע הטיפול?</h2>
+<p>טיפול ראשון באזור כולל שני מפגשים, בהפרש של 3 ימים זה מזה. לפי הצורך אפשר להוסיף טיפולים נוספים לאותו אזור.</p>
+<h2>כמה זה עולה?</h2>
+<p>המחיר נקבע לפי מספר האזורים לטיפול, שנקבע במהלך הביקור. לפרטים על המחיר אפשר להתקשר או לשלוח הודעה.</p>
+<h2>קביעת תור</h2>
+<p>מתקשרים או שולחים <a href="https://wa.me/972505823675" target="_blank" style="color:var(--teal);">WhatsApp</a> ל-<a href="tel:0505823675" style="color:var(--teal);text-decoration:none;white-space:nowrap;">050-582-3675</a>, או קובעים תור בצ'אט באתר. המרפאה הפרטית נמצאת ברחוב שמואל הנגיד 96, רמת השרון, וקבלת המטופלים היא בתיאום מראש, בין 09:00 ל-23:00.</p>
+<div style="display:flex;flex-direction:column;gap:0;max-width:360px;">
+<a class="call-btn" href="tel:0505823675">&#128222; חייג למרפאה הפרטית</a>
+<button class="call-btn-ai" onclick="openAIModal()">&#129302; קביעת תור בצ'אט AI</button>
+</div>
+  </div>
+</div>
+
+  <!-- מודאל צ'אט AI — מטמיע את dermapoint.vercel.app ב-iframe -->
+  <div class="ai-modal-overlay" id="aiModalOverlay" onclick="if(event.target.id==='aiModalOverlay') closeAIModal();">
+    <div class="ai-modal">
+      <button class="ai-modal-close" onclick="closeAIModal()" aria-label="Close">×</button>
+      <iframe id="aiModalIframe" class="ai-modal-iframe" title="קביעת תור — צ'אט AI"></iframe>
+    </div>
+  </div>
+
+  <footer style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; padding: 20px 48px; border-top: 1px solid var(--border-light); max-width: 1100px; margin: 0 auto;">
+    <span style="color: var(--text-muted); font-size: 14px;" data-en="© 2025 Dr. Jonathan Shapiro | Dermatologist">© 2025 ד"ר יונתן שפירא | רופא עור</span>
+    
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <a href="https://www.linkedin.com/in/jonathan-shapiro-35989b115/" target="_blank" style="color: #0eb5a8; text-decoration: none; display: flex; align-items: center; gap: 6px; font-family: 'DM Sans', sans-serif; font-size: 14px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        LinkedIn
+      </a>
+      <span style="color: var(--border-light);">|</span>
+      <span style="color: var(--text-muted); font-size: 14px;">jshapiro.co.il</span>
+    </div>
+  </footer>
+
+  <script>
+    // --- מודאל צ'אט AI ---
+    const AI_CHAT_URL = 'https://dermapoint.vercel.app/';
+    function openAIModal() {
+      // Lazy-load the iframe on first open so visits to /appointment.html
+      // that never open the chat don't ping Vercel.
+      const iframe = document.getElementById('aiModalIframe');
+      if (!iframe.src) iframe.src = AI_CHAT_URL;
+      document.getElementById('aiModalOverlay').classList.add('open');
+    }
+    function closeAIModal() {
+      document.getElementById('aiModalOverlay').classList.remove('open');
+    }
+    // ESC סוגר את המודל
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAIModal();
+    });
+
+    // פונקציית החלפת שפה
+    let currentLang = 'he';
+    function toggleLang() {
+      currentLang = currentLang === 'he' ? 'en' : 'he';
+      
+      // החלפת כיוון האתר
+      document.documentElement.dir = currentLang === 'he' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      
+      // עדכון הכפתור
+      document.getElementById('langToggle').innerHTML = currentLang === 'he' ? '🌐 EN' : '🌐 עב';
+      
+      // ריצה על כל האלמנטים שיש להם תרגום והחלפת הטקסט
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (!el.hasAttribute('data-he')) {
+          el.setAttribute('data-he', el.innerHTML);
+        }
+        el.innerHTML = currentLang === 'he' ? el.getAttribute('data-he') : el.getAttribute('data-en');
+      });
+    }
+  </script>
+</body>
+</html>
